@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find Your Kind of Sweet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f0ea;
+      --white: #ffffff;
+      --title: #49352e;
+      --text: #57423b;
+      --accent: #885133;
+      --border: #d9bca8;
+      --placeholder: #e8e1da;
+      --error: #a33a2b;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 32px;
+    }
+
+    /* ---------- Section header ---------- */
+    .eyebrow {
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      font-size: 36px;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+      color: var(--title);
+      margin-bottom: 8px;
+    }
+
+    .section-intro {
+      font-size: 14px;
+      line-height: 22px;
+      max-width: 672px;
+    }
+
+    .section-head { margin-bottom: 40px; }
+
+    /* ---------- Category cards ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(73, 53, 46, .12);
+      outline: none;
+    }
+
+    .card-image {
+      aspect-ratio: 1 / 1;
+      background: var(--placeholder);
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 30px;
+      color: var(--title);
+    }
+
+    .card-text {
+      font-size: 14px;
+      line-height: 22px;
+      flex: 1;
+    }
+
+    .card-link {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .card-link svg { width: 16px; height: 16px; }
+
+    /* ---------- Consumer form ---------- */
+    .form-section {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: var(--title);
+    }
+
+    input,
+    select,
+    textarea {
+      font: inherit;
+      font-size: 14px;
+      color: var(--title);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      width: 100%;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    textarea { resize: vertical; min-height: 110px; }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(136, 81, 51, .15);
+    }
+
+    input.invalid,
+    select.invalid,
+    textarea.invalid { border-color: var(--error); }
+
+    .error-msg {
+      font-size: 12px;
+      color: var(--error);
+      min-height: 0;
+    }
+
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: .5px;
+      color: var(--white);
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: background .2s, opacity .2s;
+    }
+
+    .btn:hover { background: var(--title); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+    .form-footer {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .status.ok { color: #2e6b3a; }
+    .status.err { color: var(--error); }
+
+    .form-intro .section-title { font-size: 32px; }
+
+    .benefits {
+      margin-top: 28px;
+      display: grid;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .benefits li {
+      font-size: 14px;
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .benefits li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .form-wrap { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 56px 20px; }
+      .section-title { font-size: 28px; }
+      .section-head { margin-bottom: 28px; }
+      .cards { grid-template-columns: 1fr; gap: 20px; }
+      .form-card { padding: 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-footer .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Section 3: Shop by Category (Figma node 2:1748) -->
+  <main>
+    <section class="container" aria-labelledby="shop-title">
+      <header class="section-head">
+        <p class="eyebrow">Explore our collection</p>
+        <h2 class="section-title" id="shop-title">Find Your Kind of Sweet.</h2>
+        <p class="section-intro">
+          Every craving deserves something special. Explore our delicious collections and discover your next favourite treat.
+        </p>
+      </header>
+
+      <div class="cards">
+        <a class="card" href="#brownies">
+          <div class="card-image">
+            <img src="images/brownies.png" alt="Close-up of rich chocolate brownies with a fudgy centre" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">BROWNIES</h3>
+            <p class="card-text">Rich, fudgy and full of chocolate goodness. Every bite is a little moment of indulgence.</p>
+            <span class="card-link">Explore brownies <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" href="#cookies">
+          <div class="card-image">
+            <img src="images/cookies.png" alt="Chunky chocolate chip cookies with visible chocolate pieces" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">COOKIES</h3>
+            <p class="card-text">Soft, chewy and filled with delicious flavours. Made for every cookie lover.</p>
+            <span class="card-link">Explore cookies <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" href="#cakes">
+          <div class="card-image">
+            <img src="images/cakes.png" alt="Elegant chocolate celebration cake with minimal styling" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">CAKES</h3>
+            <p class="card-text">Beautifully created cakes to make your celebrations even more memorable.</p>
+            <span class="card-link">Explore cakes <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <a class="card" href="#desserts">
+          <div class="card-image">
+            <img src="images/desserts.png" alt="Chocolate mousse cups and layered brownie desserts" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">DESSERTS</h3>
+            <p class="card-text">Delightful little indulgences for those moments when only something sweet will do.</p>
+            <span class="card-link">Explore desserts <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Consumer details form -->
+    <section class="form-section" id="contact" aria-labelledby="form-title">
+      <div class="container">
+        <div class="form-wrap">
+
+          <div class="form-intro">
+            <p class="eyebrow">Stay in the loop</p>
+            <h2 class="section-title" id="form-title">Tell us about yourself.</h2>
+            <p class="section-intro">
+              Share your details and favourite treats. We will use them to send you offers and recommendations picked for your sweet tooth.
+            </p>
+            <ul class="benefits">
+              <li>Early access to new collections and seasonal bakes</li>
+              <li>Personalised picks based on your favourite category</li>
+              <li>Birthday and celebration offers</li>
+            </ul>
+          </div>
+
+          <div class="form-card">
+            <form id="consumerForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="fullName">Full name *</label>
+                  <input id="fullName" name="fullName" type="text" autocomplete="name" required />
+                  <span class="error-msg" data-error-for="fullName"></span>
+                </div>
+
+                <div class="field">
+                  <label for="email">Email *</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required />
+                  <span class="error-msg" data-error-for="email"></span>
+                </div>
+
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" />
+                  <span class="error-msg" data-error-for="phone"></span>
+                </div>
+
+                <div class="field">
+                  <label for="interest">Favourite category *</label>
+                  <select id="interest" name="interest" required>
+                    <option value="">Select one</option>
+                    <option>Brownies</option>
+                    <option>Cookies</option>
+                    <option>Cakes</option>
+                    <option>Desserts</option>
+                  </select>
+                  <span class="error-msg" data-error-for="interest"></span>
+                </div>
+
+                <div class="field full">
+                  <label for="address">Delivery address</label>
+                  <input id="address" name="address" type="text" autocomplete="street-address" />
+                </div>
+
+                <div class="field full">
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" placeholder="Anything special you would like us to know?"></textarea>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <p class="status" id="status" role="status" aria-live="polite"></p>
+                <button type="submit" class="btn" id="submitBtn">Send my details</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Paste the Web app URL from Apps Script (Deploy > New deployment > Web app)
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzLcY18yWjOD_Nk2gpWBKq0p7tEEnzKPapfdUaXsLN1svy09V2XCLUl3dw_2VYOIo6QMw/exec';
+
+    const form = document.getElementById('consumerForm');
+    const statusEl = document.getElementById('status');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const rules = {
+      fullName: v => v.trim().length >= 2 || 'Please enter your full name.',
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'Please enter a valid email.',
+      phone: v => !v || /^[0-9+\-\s()]{7,20}$/.test(v.trim()) || 'Please enter a valid phone number.',
+      interest: v => !!v || 'Please choose a category.'
+    };
+
+    function validate() {
+      let valid = true;
+      for (const [name, rule] of Object.entries(rules)) {
+        const input = form.elements[name];
+        const result = rule(input.value);
+        const errEl = form.querySelector(`[data-error-for="${name}"]`);
+        if (result === true) {
+          input.classList.remove('invalid');
+          errEl.textContent = '';
+        } else {
+          input.classList.add('invalid');
+          errEl.textContent = result;
+          valid = false;
+        }
+      }
+      return valid;
+    }
+
+    form.addEventListener('input', e => {
+      const name = e.target.name;
+      if (rules[name]) {
+        const result = rules[name](e.target.value);
+        e.target.classList.toggle('invalid', result !== true);
+        form.querySelector(`[data-error-for="${name}"]`).textContent = result === true ? '' : result;
+      }
+    });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      statusEl.textContent = '';
+      statusEl.className = 'status';
+
+      if (!validate()) return;
+
+      if (APPS_SCRIPT_URL.includes('PASTE_YOUR')) {
+        statusEl.textContent = 'Setup needed: add your Apps Script URL in index.html.';
+        statusEl.classList.add('err');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        // Apps Script web apps do not return CORS headers, so we send with
+        // no-cors. The data still reaches the script; the response is opaque.
+        const body = new URLSearchParams(new FormData(form));
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body
+        });
+
+        form.reset();
+        statusEl.textContent = 'Thank you! Your details have been saved.';
+        statusEl.classList.add('ok');
+      } catch (err) {
+        statusEl.textContent = 'Something went wrong. Please try again.';
+        statusEl.classList.add('err');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send my details';
+      }
+    });
+  </script>
+</body>
+</html>
